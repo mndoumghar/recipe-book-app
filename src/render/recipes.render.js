@@ -1,48 +1,60 @@
+import {
+  h,
+  appendChildren,
+  setChildren,
+} from "vanilla-dom-kit";
+
 import { createRecipeCard } from "../components/recipeCard.js";
 import { EMPTY_RESULTS_MESSAGE } from "./messages.render.js";
 
 export function renderRecipes(container, recipes, { onResetSearch } = {}) {
-  container.replaceChildren();
+  const hasRecipes = Array.isArray(recipes) && recipes.length > 0;
 
-  if (!recipes || recipes.length === 0) {
-    container.append(createEmptyState(onResetSearch));
-    return;
-  }
+  const children = hasRecipes
+    ? recipes.map(createRecipeCard)
+    : [createEmptyState(onResetSearch)];
 
-  const fragment = document.createDocumentFragment();
-  recipes.forEach((recipe) => fragment.append(createRecipeCard(recipe)));
-  container.append(fragment);
+  setChildren(container, children);
 }
 
 function createEmptyState(onResetSearch) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "col-span-full flex flex-col items-center gap-4 py-12 text-center text-ink";
+  const wrapper = h("div", {
+    className:
+      "col-span-full flex flex-col items-center gap-4 py-12 text-center text-ink",
+  });
 
-  const text = document.createElement("p");
-  text.textContent = EMPTY_RESULTS_MESSAGE;
-  text.className = "text-lg font-medium";
-  wrapper.append(text);
+  const message = h("p", {
+    text: EMPTY_RESULTS_MESSAGE,
+    className: "text-lg font-medium",
+  });
+
+  const children = [message];
 
   if (onResetSearch) {
-    const resetButton = document.createElement("button");
-    resetButton.type = "button";
-    resetButton.textContent = "Revoir toutes les recettes";
-    resetButton.className =
-      "rounded-lg bg-accent px-4 py-2 font-medium text-page transition-colors hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/40";
+    const resetButton = h("button", {
+      type: "button",
+      text: "Revoir toutes les recettes",
+      className:
+        "rounded-lg bg-accent px-4 py-2 font-medium text-page transition-colors hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/40",
+    });
+
     resetButton.addEventListener("click", onResetSearch);
-    wrapper.append(resetButton);
+    children.push(resetButton);
   }
+
+  appendChildren(wrapper, children);
 
   return wrapper;
 }
 
 export function renderCounter(container, { visible, total, isSearch }) {
-  container.replaceChildren();
   container.setAttribute("role", "status");
   container.setAttribute("aria-live", "polite");
   container.className = "text-sm font-medium text-ink/80";
-  container.textContent = isSearch
+
+  const message = isSearch
     ? `${total} recette(s) trouvée(s)`
     : `${visible} recette(s) affichée(s) sur ${total}`;
-}
 
+  setChildren(container, [message]);
+}
