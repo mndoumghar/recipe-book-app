@@ -1,4 +1,3 @@
-
 import { h, appendChildren } from "vanilla-dom-kit";
 
 export const PLACEHOLDER_IMAGE = "/images/recipe-placeholder.svg";
@@ -84,7 +83,6 @@ function createDetails(recipe) {
     [title, meta, deleteButton]
   );
 }
-
 
 function createBadge(text) {
   return h("p", {
