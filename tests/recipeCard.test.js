@@ -50,7 +50,7 @@ describe("createRecipeCard()", () => {
     );
   });
 
-  
+
   it("creates a delete button", () => {
     const card = createRecipeCard(recipe);
 
@@ -60,5 +60,15 @@ describe("createRecipeCard()", () => {
     expect(button).not.toBeNull();
     expect(button.textContent).toBe("Supprimer");
   });
+
+  it("falls back when recipe image fails to load", () => {
+    const card = createRecipeCard(recipe);
+    const image = card.querySelector("img");
+    image.dispatchEvent(new Event("error"));
+    expect(image.getAttribute("src")).toBe(
+        "/images/recipe-placeholder.svg"
+  );
+});
+
 });
 
