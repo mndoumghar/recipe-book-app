@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import {
     validateName,
     validateCuisine,
+    validateDifficulty,
 } from "../src/utils/validation.js";
 
 describe("validateName()", () => {
@@ -60,3 +61,31 @@ describe("validateCuisine()", () => {
         expect(validateCuisine("Moroccan")).toBeNull();
     });
 });
+
+describe("validateDifficulty()", () => {
+    it("returns an error when difficulty is empty", () => {
+        expect(validateDifficulty("")).toBe(
+            "Choisissez une difficulté parmi les valeurs proposées."
+        );
+    });
+    it("accepts Easy as a valid difficulty", () => {
+        expect(validateDifficulty("Easy")).toBeNull();
+    });
+    it("accepts Medium as a valid difficulty", () => {
+        expect(validateDifficulty("Medium")).toBeNull();
+    });
+    it("accepts Hard as a valid difficulty", () => {
+        expect(validateDifficulty("Hard")).toBeNull();
+    });
+    it("returns an error when difficulty is invalid", () => {
+        expect(validateDifficulty("Advanced")).toBe(
+            "Choisissez une difficulté parmi les valeurs proposées."
+        );
+    });
+    it("returns an error when difficulty is null", () => {
+        expect(validateDifficulty(null)).toBe(
+            "Choisissez une difficulté parmi les valeurs proposées."
+        );
+    });
+});
+
