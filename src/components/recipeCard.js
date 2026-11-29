@@ -1,6 +1,6 @@
 import { h, appendChildren } from "vanilla-dom-kit";
 
-export const PLACEHOLDER_IMAGE = "/images/recipe-placeholder.svg";
+export const PLACEHOLDER_IMAGE = `${import.meta.env.BASE_URL}images/recipe-placeholder.svg`;
 
 export function createRecipeCard(recipe) {
   const card = h("article", {
